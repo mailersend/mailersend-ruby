@@ -15,12 +15,22 @@ RSpec.describe Mailersend::Tokens do
   let(:tokens) { Mailersend::Tokens.new(client) }
 
   it 'creates a new token' do
-    VCR.use_cassette('tokens/tokens_create') do
+    VCR.use_cassette('tokens/tokens_create', match_requests_on: %i[method uri body]) do
       response = tokens.create(name: 'Test Token', scopes: ['email_full'], domain_id: 'example_domain_id')
       parsed_response = JSON.parse(response.body)
 
       expect(response.status).to eq(200)
       expect(parsed_response['data']).to be_an(Hash)
+    end
+  end
+
+  it 'creates a new token with an expiry date' do
+    VCR.use_cassette('tokens/tokens_create_with_expires_at', match_requests_on: %i[method uri body]) do
+      response = tokens.create(name: 'Test Token', scopes: ['email_full'], domain_id: 'example_domain_id', expires_at: '2027-01-31')
+      parsed_response = JSON.parse(response.body)
+
+      expect(response.status).to eq(200)
+      expect(parsed_response['data']['expires_at']).to eq('2027-01-31')
     end
   end
 
