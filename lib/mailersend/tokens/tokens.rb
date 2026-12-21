@@ -17,12 +17,13 @@ module Mailersend
       @status = {}
     end
 
-    def create(name:, scopes:, domain_id:)
+    def create(name:, scopes:, domain_id:, expires_at: nil)
       json = {
         'name' => name,
         'scopes' => scopes,
         'domain_id' => domain_id
       }
+      json['expires_at'] = expires_at unless expires_at.nil?
       client.http.post("#{client.api_base_url}/token", json: json)
     end
 

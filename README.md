@@ -328,6 +328,11 @@ ms_tokens = Mailersend::Tokens.new(ms_client)
 ms_tokens.create(name: "Very nice token", scopes: %w[ email_full domains_read ], domain_id: "yourdomainid")
 ```
 
+Pass `expires_at` (`YYYY-MM-DD`) to create a token that expires. The token works until the end of that day (UTC).
+```ruby
+ms_tokens.create(name: "Very nice token", scopes: %w[ email_full domains_read ], domain_id: "yourdomainid", expires_at: "2027-01-31")
+```
+
 ### Update a token
 ```ruby
 require "mailersend-ruby"
